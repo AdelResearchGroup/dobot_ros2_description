@@ -1,0 +1,25 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: dobot_cr10_description
+    relative_path: urdf/cr10_robot.urdf
+  srdf:
+    relative_path: config/cr10_robot.srdf
+  package_settings:
+    author_name: Daniel Ruan
+    author_email: daniel.ruan@princeton.edu
+    generated_timestamp: 1744904803
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
