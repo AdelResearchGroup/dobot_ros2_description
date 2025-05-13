@@ -1,0 +1,3 @@
+[submodule "dobot_msgs"]
+	path = dobot_msgs
+	url = https://github.com/ADRLaboratory/dobot_msgs.git
