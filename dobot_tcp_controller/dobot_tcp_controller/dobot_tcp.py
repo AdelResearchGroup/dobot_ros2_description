@@ -169,8 +169,9 @@ class DobotController(Node):
                 joint_torques = struct.unpack("<6d", data[1120:1168])  # in Nm?
 
                 joint_state_msg = JointStateMsg()
-                joint_state_msg.header.stamp.sec = int(timestamp / 1000)
-                joint_state_msg.header.stamp.nanosec = int((timestamp % 1000) * 1e6)
+                # joint_state_msg.header.stamp.sec = int(timestamp / 1000)
+                # joint_state_msg.header.stamp.nanosec = int((timestamp % 1000) * 1e6)
+                joint_state_msg.header.stamp = self.get_clock().now().to_msg()
                 joint_state_msg.name = [f"joint{i + 1}" for i in range(6)]
                 joint_state_msg.position = [radians(pos) for pos in joint_positions]
                 joint_state_msg.velocity = [radians(vel) for vel in joint_velocities]
