@@ -2,6 +2,10 @@ cmake_minimum_required(VERSION 3.22)
 project(dobot_cr10_moveit_config)
 
 find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_python REQUIRED)
+
+# Python helpers shared by the launch files (and by bringups): build_moveit_config, ros2_controllers_params
+ament_python_install_package(${PROJECT_NAME})
 
 ament_package()
 

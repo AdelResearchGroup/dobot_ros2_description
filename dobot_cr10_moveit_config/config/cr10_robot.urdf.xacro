@@ -1,14 +1,16 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="cr10_robot">
     <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+    <!-- Prefix for the arm's link and joint names, e.g. "arm_" -->
+    <xacro:arg name="prefix" default="" />
 
-    <!-- Import cr10_robot urdf file -->
-    <xacro:include filename="$(find dobot_cr10_description)/urdf/cr10_robot.urdf" />
+    <!-- Import the cr10 macro -->
+    <xacro:include filename="$(find dobot_cr10_description)/urdf/cr10.urdf.xacro" />
+    <xacro:cr10 prefix="$(arg prefix)" />
 
-    <!-- Import control_xacro -->
+    <!-- Import control_xacro (mock hardware, used by demo.launch.py and moveit.launch.py use_mock_hardware:=true) -->
     <xacro:include filename="cr10_robot.ros2_control.xacro" />
 
-
-    <xacro:cr10_robot_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
+    <xacro:cr10_robot_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)" prefix="$(arg prefix)"/>
 
 </robot>

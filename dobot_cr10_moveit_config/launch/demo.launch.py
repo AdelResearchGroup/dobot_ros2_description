@@ -1,12 +1,10 @@
-from moveit_configs_utils import MoveItConfigsBuilder
+"""Standalone CR10 without a prefix (uses config/ros2_controllers.yaml as is). For a prefix, a namespace or a
+mounted arm, use moveit.launch.py use_mock_hardware:=true."""
+
 from moveit_configs_utils.launches import generate_demo_launch
+
+from dobot_cr10_moveit_config import build_moveit_config
 
 
 def generate_launch_description():
-    moveit_config = (
-        MoveItConfigsBuilder("cr10_robot", package_name="dobot_cr10_moveit_config")
-        .robot_description_semantic(file_path="config/cr10_robot.srdf")
-        .planning_pipelines(pipelines=["ompl", "pilz_industrial_motion_planner", "stomp"])
-        .to_moveit_configs()
-    )
-    return generate_demo_launch(moveit_config)
+    return generate_demo_launch(build_moveit_config())

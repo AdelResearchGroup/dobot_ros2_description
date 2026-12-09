@@ -1,7 +1,7 @@
 moveit_setup_assistant_config:
   urdf:
     package: dobot_cr10_description
-    relative_path: urdf/cr10_robot.urdf
+    relative_path: urdf/cr10_robot.urdf.xacro
   srdf:
     relative_path: config/cr10_robot.srdf
   package_settings:
